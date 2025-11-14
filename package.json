@@ -1,0 +1,29 @@
+{
+    "name": "pkg-unpacker",
+    "version": "2.1.0",
+    "description": "Unpack any pkg application",
+    "private": true,
+    "author": "LockBlock-dev",
+    "license": "MIT",
+    "bin": "./dist/main.js",
+    "scripts": {
+        "start": "node dist/main.js",
+        "build": "tsc",
+        "pkg32_最新的pkg不支持32位的": "pkg . -t node14-win-x86 -o pkg-unpacker32.exe",
+        "pkg64": "pkg . -t node14-win-x64 -o ./bin/pkg-unpacker64.exe",
+        "test": "tsc && node --test dist/**/*.test.js"
+    },
+    "pkg": {
+        "scripts": [
+            "dist/**/*.js"
+        ]
+    },
+    "dependencies": {
+        "commander": "^13.1.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.13.9",
+        "pkg": "^5.8.1",
+        "typescript": "^5.8.2"
+    }
+}
